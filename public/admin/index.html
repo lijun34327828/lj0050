@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>标签栏布局调试工具 - 控制面板</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="admin-container">
+    <header class="admin-header">
+      <h1>🏷️ 标签栏布局调试工具</h1>
+      <div class="view-toggle">
+        <button id="viewDesktop" class="view-btn active" data-view="desktop">
+          <span class="btn-icon">🖥️</span>
+          桌面视图
+        </button>
+        <button id="viewMobile" class="view-btn" data-view="mobile">
+          <span class="btn-icon">📱</span>
+          移动视图
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-main">
+      <aside class="sidebar">
+        <div class="sidebar-section">
+          <div class="section-header">
+            <h2>📁 分组管理</h2>
+            <button id="addGroupBtn" class="btn btn-primary btn-sm">+ 新建分组</button>
+          </div>
+          <div id="groupList" class="group-list">
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <div class="section-header">
+            <h2>🏷️ 标签管理</h2>
+          </div>
+          <div class="group-selector">
+            <label>选择分组：</label>
+            <select id="tabGroupSelect">
+            </select>
+            <button id="addTabBtn" class="btn btn-primary btn-sm">+ 添加标签</button>
+          </div>
+          <div id="tabList" class="tab-list">
+          </div>
+        </div>
+      </aside>
+
+      <main class="config-panel">
+        <div class="config-section">
+          <div class="section-header">
+            <h2>✨ 切换动画</h2>
+          </div>
+          <div class="config-options">
+            <label class="config-option">
+              <input type="radio" name="animation" value="slide" checked>
+              <span class="option-label">
+                <span class="option-icon">↔️</span>
+                滑动
+              </span>
+            </label>
+            <label class="config-option">
+              <input type="radio" name="animation" value="fade">
+              <span class="option-label">
+                <span class="option-icon">💫</span>
+                淡入
+              </span>
+            </label>
+            <label class="config-option">
+              <input type="radio" name="animation" value="scale">
+              <span class="option-label">
+                <span class="option-icon">🔍</span>
+                缩放
+              </span>
+            </label>
+            <label class="config-option">
+              <input type="radio" name="animation" value="none">
+              <span class="option-label">
+                <span class="option-icon">➖</span>
+                无动画
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <div class="section-header">
+            <h2>🎨 选中样式</h2>
+          </div>
+          <div class="config-options">
+            <label class="config-option">
+              <input type="radio" name="activeStyle" value="underline" checked>
+              <span class="option-label">
+                <span class="option-icon">📏</span>
+                下划线
+              </span>
+            </label>
+            <label class="config-option">
+              <input type="radio" name="activeStyle" value="card">
+              <span class="option-label">
+                <span class="option-icon">🃏</span>
+                卡片
+              </span>
+            </label>
+            <label class="config-option">
+              <input type="radio" name="activeStyle" value="pill">
+              <span class="option-label">
+                <span class="option-icon">💊</span>
+                胶囊
+              </span>
+            </label>
+            <label class="config-option">
+              <input type="radio" name="activeStyle" value="default">
+              <span class="option-label">
+                <span class="option-icon">🔘</span>
+                默认
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <div class="section-header">
+            <h2>🖼️ 图标配置</h2>
+          </div>
+          <div class="config-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="showIcon" checked>
+              <span>显示图标</span>
+            </label>
+          </div>
+          <div class="config-row">
+            <label>图标位置：</label>
+            <select id="iconPosition">
+              <option value="left">左侧</option>
+              <option value="right">右侧</option>
+              <option value="top">顶部</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="config-section">
+          <div class="section-header">
+            <h2>📱 预览地址</h2>
+          </div>
+          <div class="preview-link">
+            <a href="http://localhost:8770" target="_blank" class="link-btn">
+              🔗 在新窗口打开预览 (localhost:8770)
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">标题</h3>
+        <button class="modal-close" id="modalClose">×</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
